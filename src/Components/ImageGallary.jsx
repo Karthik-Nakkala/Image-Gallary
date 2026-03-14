@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import useImageData from "../utils/useFetchPhotos.";
 import Image from "./Image";
 import Shimmer from "./Shimmer";
+import Error from "./Error";
 
 const ImageGallary=()=>{
     
@@ -20,17 +21,7 @@ const ImageGallary=()=>{
 
     if (loading) return <Shimmer />;
 
-    if(error) return (
-    <div className="text-red-500 p-4 border border-red-200 rounded-lg bg-red-50">
-      <p>Oops! {error}</p>
-      <button 
-        onClick={reFetch}
-        className="mt-2 text-sm font-bold underline"
-      >
-        Try Again
-      </button>
-    </div>
-  );
+    if(error) return <Error error={error} reFetch={reFetch}/>
 
    
 
@@ -51,7 +42,7 @@ const ImageGallary=()=>{
         </div>
         
         
-    )
+          )
 }
 
 export default ImageGallary;
