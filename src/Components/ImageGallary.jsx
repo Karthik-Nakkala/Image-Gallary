@@ -6,7 +6,7 @@ import Error from "./Error";
 
 const ImageGallary=()=>{
     
- const {images,error,loading,reFetch}=useImageData();
+ const {images,error,loading,reFetch,favorites,dispatch}=useImageData();
     
     const [searchImages,setSearchImages]=useState("");
 
@@ -36,7 +36,12 @@ const ImageGallary=()=>{
               </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 mx-auto justify-items-center">
             {filteredImages.map((image)=>{
-            return <Image key={image.id} image={image}/>
+            return <Image 
+                          key={image.id}
+                          image={image}
+                          isFav={favorites.includes(image.id)}
+                          dispatch={dispatch}
+                    />
             })}
             </div>
         </div>

@@ -1,10 +1,14 @@
-import { useState } from "react";
 
 
+const Image=({ image, isFav, dispatch })=>{
 
-const Image=({image})=>{
+   const removeFromFavorites = (id) => {
+        dispatch({ type: "REMOVE_ITEM", payLoad: id });
+    };
 
-    const [favorite,setFavorite]=useState(false);
+    const addToFavorites = (id) => {
+        dispatch({ type: "ADD_IMAGE", payLoad: id });
+    };
 
     return (
         <div >
@@ -19,14 +23,20 @@ const Image=({image})=>{
 
                 
 
-                
+                <button onClick={() => {
+                    if (isFav) {
+                        removeFromFavorites(image.id);
+                    } else {
+                        addToFavorites(image.id);
+                    }
+                }}>
+                    {isFav ? 
+                        <i className="fa-solid fa-heart text-red-600"></i> : 
+                        <i className="fa-regular fa-heart text-gray-400"></i>
+                    }
+                </button>
 
-               <button onClick={() => setFavorite(!favorite)}
-          className={` hover:scale-110 transition-transform duration-200 ${favorite?'text-red-500':'text-red-300'}`}
->
-                     <i className="fa-duotone fa-solid fa-heart"></i>
-                     
-                </button> 
+               
                 
                 </div>
 

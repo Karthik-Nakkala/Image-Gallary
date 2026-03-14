@@ -1,4 +1,5 @@
-import { useState,useEffect } from "react";
+import { useReducer,useState,useEffect } from "react";
+import { initialState,reducers } from "./useFavoriteReducers";
 
 const useFetchPhotos=()=>{
 
@@ -6,7 +7,8 @@ const useFetchPhotos=()=>{
   const [error,setError]=useState(null);
   const [loading,setLoading]=useState(true);
 
-  
+
+  const [state, dispatch] = useReducer(reducers, initialState);
 
   const fetchData=async ()=>{
     setError(null);
@@ -35,7 +37,15 @@ const useFetchPhotos=()=>{
      fetchData();
      },[])
 
-     return {images,error,loading,reFetch:fetchData};
+     
+    return {
+        images,
+        error,
+        loading,
+        reFetch: fetchData,
+        favorites: state.data, 
+        dispatch 
+    }
 
 }
 
