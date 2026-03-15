@@ -2,8 +2,6 @@
 import ImageGallary from "./Components/ImageGallary";
 
 
-
-
 const App=()=>{
   return (
     <>

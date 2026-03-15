@@ -10,7 +10,7 @@ const ImageGallary=()=>{
     
     const [searchImages,setSearchImages]=useState("");
 
-     const filteredImages=useMemo(()=>{
+     const filteredImages=useMemo(()=>{ 
       if(!images){
         return;
       }
@@ -34,7 +34,7 @@ const ImageGallary=()=>{
                 
               </div>
               </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 mx-auto justify-items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mx-auto justify-items-center">
             {filteredImages.map((image)=>{
             return <Image 
                           key={image.id}
